@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1060, initial-scale=0.4, user-scalable=yes">
+<title>자유전공학부 3단계 진로상담체계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopubworld@1.0/dotum.min.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'KoPubWorldDotum', 'KoPub Dotum', sans-serif;
+    background: #ECEEF2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .canvas {
+    width: 1020px;
+    min-width: 1020px;
+  }
+
+  /* === TITLE === */
+  .title-area {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .title-area h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1f36;
+    letter-spacing: -0.5px;
+  }
+  .title-area .subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 5px;
+  }
+
+  /* === MONITOR BAR === */
+  .monitor-bar {
+    background: linear-gradient(135deg, #1B2A4A 0%, #2C4270 100%);
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(27,42,74,0.25);
+    position: relative;
+    z-index: 10;
+  }
+  .monitor-bar .left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .monitor-bar .icon-circle {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.13);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .monitor-bar .label {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .monitor-bar .label small {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .monitor-bar .right {
+    display: flex;
+    gap: 10px;
+  }
+  .monitor-badge {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .monitor-badge strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* === VERTICAL CONNECTOR === */
+  .connector-down {
+    display: flex;
+    justify-content: center;
+    height: 44px;
+    position: relative;
+  }
+  .connector-down::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 2.5px; height: 100%;
+    background: linear-gradient(to bottom, #2C4270, #94A3B8);
+  }
+  .conn-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #E2E6EE;
+    border: 2px solid #94A3B8;
+    border-radius: 20px;
+    padding: 3px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  /* === NOTE BAR === */
+  .note-bar {
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: #64748B;
+    background: #FEF9C3;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 500;
+  }
+
+  /* === STAGES === */
+  .stages-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .stage-card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.1);
+  }
+  .stage-header {
+    padding: 18px 18px 12px;
+    color: #fff;
+  }
+  .stage-num {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0.95;
+    margin-bottom: 4px;
+  }
+  .stage-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .stage-who {
+    font-size: 12.5px;
+    opacity: 0.85;
+  }
+  .stage-body {
+    background: #fff;
+    padding: 16px 18px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage-body ul {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+  }
+  .stage-body ul li {
+    font-size: 13.5px;
+    color: #374151;
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.55;
+  }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .stage-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .meta-tag {
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Stage 1 - Teal */
+  .stage-1 .stage-header { background: linear-gradient(135deg, #0D9488, #14B8A6); }
+  .stage-1 .dot { background: #0D9488; }
+  .stage-1 .meta-tag { background: #F0FDFA; border: 1px solid #CCFBF1; color: #115E59; }
+
+  /* Stage 2 - Blue */
+  .stage-2 .stage-header { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+  .stage-2 .dot { background: #2563EB; }
+  .stage-2 .meta-tag { background: #EFF6FF; border: 1px solid #DBEAFE; color: #1E40AF; }
+
+  /* Stage 3 - Indigo/Purple */
+  .stage-3 .stage-header { background: linear-gradient(135deg, #6D28D9, #8B5CF6); }
+  .stage-3 .dot { background: #6D28D9; }
+  .stage-3 .meta-tag { background: #F5F3FF; border: 1px solid #EDE9FE; color: #5B21B6; }
+
+  /* === HORIZONTAL FLOW ARROWS between stages === */
+  .flow-arrows {
+    position: relative;
+    height: 0;
+    z-index: 5;
+  }
+  .flow-arrow-set {
+    position: absolute;
+    top: -28px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .flow-arrow-set.a1 { left: calc(33.33% - 16px); }
+  .flow-arrow-set.a2 { left: calc(66.66% - 16px); }
+  .flow-arrow-label {
+    font-size: 9.5px;
+    color: #94A3B8;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* === SHARING BAND === */
+  .sharing-section {
+    margin-top: 22px;
+  }
+  .sharing-band {
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background-image: linear-gradient(#fff, #fff), linear-gradient(90deg, #0D9488, #2563EB, #6D28D9);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .sharing-center-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1E293B;
+    white-space: nowrap;
+  }
+  .sharing-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #475569;
+  }
+  .s-icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+  }
+  .s1 .s-icon { background: #CCFBF1; }
+  .s2 .s-icon { background: #DBEAFE; }
+  .s3 .s-icon { background: #EDE9FE; }
+  .sharing-arrow {
+    color: #94A3B8;
+    font-size: 16px;
+  }
+
+  /* === COLLAB BAND === */
+  .collab-section {
+    margin-top: 16px;
+  }
+  .collab-band {
+    background: #fff;
+    border: 2px dashed #CBD5E1;
+    border-radius: 14px;
+    padding: 22px 24px;
+    text-align: center;
+  }
+  .collab-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1f36;
+    margin-bottom: 16px;
+  }
+  .collab-hub {
+    position: relative;
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .collab-center {
+    background: linear-gradient(135deg, #1B2A4A, #2C4270);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 16px rgba(27,42,74,0.25);
+    margin-top: 26px;
+  }
+  .collab-spoke {
+    position: absolute;
+    z-index: 2;
+  }
+  .collab-node {
+    background: #FEF3C7;
+    border: 1.5px solid #FDE68A;
+    color: #92400E;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .spoke-left { left: 40px; top: 55%; transform: translateY(-50%); }
+  .spoke-right { right: 40px; top: 55%; transform: translateY(-50%); }
+  .spoke-top { top: 4px; left: 50%; transform: translateX(-50%); }
+  /* SVG lines */
+  .collab-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+
+  /* === TIMELINE === */
+  .timeline-section {
+    margin-top: 20px;
+  }
+  .timeline-bar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .tl-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: #E5E7EB;
+  }
+  .tl-month {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 3px;
+  }
+  .tl-desc {
+    font-size: 12.5px;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+  .tl-active {
+    position: relative;
+  }
+  .tl-active::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #2563EB;
+  }
+
+  /* Footer */
+  .footer-note {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12.5px;
+    color: #9CA3AF;
+  }
+</style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <div class="title-area">
+    <h1>2026-1학기 자유전공학부 진로상담체계</h1>
+    <div class="subtitle">모니터링 · 정보 공유 · 협업 기반 학생 맞춤형 상담 운영 모델</div>
+  </div>
+
+  <!-- ===== MONITOR BAR ===== -->
+  <div class="monitor-bar">
+    <div class="left">
+      <div class="icon-circle">🏛</div>
+      <div class="label">
+        자유전공학부
+        <small>상담 총괄 모니터링 · 일정 수합 · 참여현황 관리</small>
+      </div>
+    </div>
+    <div class="right">
+      <div class="monitor-badge"><strong>참여 현황 관리</strong>단계별 상담 참여율 추적</div>
+      <div class="monitor-badge"><strong>미참여자 모니터링</strong>독려 및 3단계 연계</div>
+      <div class="monitor-badge"><strong>평가</strong>성과분석 및 환류</div>
+    </div>
+  </div>
+
+  <!-- CONNECTOR -->
+  <div class="connector-down">
+    <div class="conn-label">▼ 총괄 모니터링 · 일정 조정 · 참여 독려</div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-bar">
+    ※ 학생은 <b>1단계 진로적성 상담을 기본</b>으로 참여하며, 필요에 따라 <b>2·3단계를 선택</b>적으로 이용
+  </div>
+
+  <!-- ===== 3 STAGES ===== -->
+  <div class="stages-row">
+
+    <!-- STAGE 1 -->
+    <div class="stage-card stage-1">
+      <div class="stage-header">
+        <div class="stage-num">1단계</div>
+        <div class="stage-title">전공설계지원센터 상담</div>
+        <div class="stage-who">운영: 전공설계지원센터</div>
+      </div>
+      <div class="stage-body">
+        <ul>
+          <li><span class="dot"></span>OCTAGNOSIS 진로적성검사 실시</li>
+          <li><span class="dot"></span>전문가 1:1 상담 (결과 해석)</li>
+          <li><span class="dot"></span>진로 방향성 설정 및 전공 탐색 지원</li>
+        </ul>
+        <div class="stage-meta">
+          <div class="meta-tag">👤 대상: 전체 재학생</div>
+          <div class="meta-tag">📋 형태: 비교과 프로그램, 1:1 상담</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="stage-card stage-2">
+      <div class="stage-header">
+        <div class="stage-num">2단계</div>
+        <div class="stage-title">전공선택지도교수 그룹상담</div>
+        <div class="stage-who">실시: 각 학과(부) 전공선택지도교수</div>
+      </div>
+      <div class="stage-body">
+        <ul>
+          <li><span class="dot"></span>전공별 커리큘럼 및 이수 체계 안내</li>
+          <li><span class="dot"></span>전공 적합성 판단 기준 제공</li>
+          <li><span class="dot"></span>졸업 후 진출 분야·진로 경로 정보</li>
+          <li><span class="dot"></span>Q&A 중심 정보 공유</li>
+        </ul>
+        <div class="stage-meta">
+          <div class="meta-tag">🎯 대상: 전공 구체 정보 필요 학생</div>
+          <div class="meta-tag">👥 형태: 그룹(10명/회), Zoom/대면, 월1회</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="stage-card stage-3">
+      <div class="stage-header">
+        <div class="stage-num">3단계</div>
+        <div class="stage-title">자유전공학부 교수 상담</div>
+        <div class="stage-who">담당: 자유전공학부 교수</div>
+      </div>
+      <div class="stage-body">
+        <ul>
+          <li><span class="dot"></span>진로·전공 고민 상담</li>
+          <li><span class="dot"></span>적응·학습·불안 등 복합 이슈 관리</li>
+          <li><span class="dot"></span>필요 시 전문기관 연계</li>
+          <li><span class="dot"></span>1·2단계 미참여자 독려 상담</li>
+        </ul>
+        <div class="stage-meta">
+          <div class="meta-tag">🔍 대상: 미참여자 및 별도 희망 학생</div>
+          <div class="meta-tag">📝 형태: 1:1/그룹, 대면/비대면 학생 선택</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SHARING BAND ===== -->
+  <div class="sharing-section">
+    <div class="sharing-band">
+      <div class="sharing-center-label">🔄 정보 공유</div>
+      <div class="sharing-item s0">
+        <div class="s-icon" style="background:#FEF3C7;">📂</div>
+        SSU-PATH 신청 내역
+      </div>
+      <div class="sharing-arrow">⟷</div>
+      <div class="sharing-item s1">
+        <div class="s-icon">📊</div>
+        검사 결과·상담 내용
+      </div>
+      <div class="sharing-arrow">⟷</div>
+      <div class="sharing-item s2">
+        <div class="s-icon">📋</div>
+        전공별 상담 보고서
+      </div>
+      <div class="sharing-arrow">⟷</div>
+      <div class="sharing-item s3">
+        <div class="s-icon">📑</div>
+        심층 상담·연계 기록
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COLLAB BAND ===== -->
+  <div class="collab-section">
+    <div class="collab-band">
+      <div class="collab-title">🤝 부서 간 협업 체계</div>
+      <div class="collab-hub" style="height:160px;">
+        <svg class="collab-lines" viewBox="0 0 960 160" preserveAspectRatio="xMidYMid meet">
+          <!-- Center: 자유전공학부 (480, 95) -->
+          <!-- Left: 전공설계지원센터 (150, 95) -->
+          <!-- Top: 각 학과부 (480, 20) -->
+          <!-- Right: 교내 유관부서 (810, 95) -->
+
+          <!-- 자유전공학부 ↔ 전공설계지원센터 (실선) -->
+          <line x1="210" y1="95" x2="400" y2="95" stroke="#F59E0B" stroke-width="2.5"/>
+          <!-- 자유전공학부 ↔ 각 학과(부) (실선, 굵게) -->
+          <line x1="480" y1="36" x2="480" y2="78" stroke="#F59E0B" stroke-width="2.5"/>
+          <!-- 자유전공학부 ↔ 교내 유관부서 (실선) -->
+          <line x1="560" y1="95" x2="750" y2="95" stroke="#F59E0B" stroke-width="2.5"/>
+
+          <!-- 전공설계지원센터 ↔ 각 학과(부) (점선) -->
+          <line x1="210" y1="82" x2="430" y2="30" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.5"/>
+          <!-- 각 학과(부) ↔ 교내 유관부서 (점선) -->
+          <line x1="530" y1="30" x2="750" y2="82" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.5"/>
+          <!-- 전공설계지원센터 ↔ 교내 유관부서 (점선) -->
+          <line x1="210" y1="108" x2="750" y2="108" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.5"/>
+
+          <!-- Connection dots -->
+          <circle cx="210" cy="95" r="3.5" fill="#F59E0B"/>
+          <circle cx="400" cy="95" r="3.5" fill="#F59E0B"/>
+          <circle cx="480" cy="36" r="3.5" fill="#F59E0B"/>
+          <circle cx="480" cy="78" r="3.5" fill="#F59E0B"/>
+          <circle cx="560" cy="95" r="3.5" fill="#F59E0B"/>
+          <circle cx="750" cy="95" r="3.5" fill="#F59E0B"/>
+        </svg>
+        <div class="collab-spoke spoke-left"><div class="collab-node">전공설계지원센터</div></div>
+        <div class="collab-center">자유전공학부</div>
+        <div class="collab-spoke spoke-right"><div class="collab-node">교내 유관부서</div></div>
+        <div class="collab-spoke spoke-top" style="top:-2px;"><div class="collab-node">각 학과(부)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TIMELINE ===== -->
+  <div class="timeline-section">
+    <div class="timeline-bar">
+      <div class="tl-item tl-active">
+        <div class="tl-month">3월</div>
+        <div class="tl-desc">상담체계 안내<br>1단계 신청 개시</div>
+      </div>
+      <div class="tl-item tl-active">
+        <div class="tl-month">3~6월</div>
+        <div class="tl-desc">1·2단계 상담 실시<br>참여 현황 모니터링</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">5~6월</div>
+        <div class="tl-desc">미참여자 대상<br>3단계 상담 실시</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">7월</div>
+        <div class="tl-desc">학기말 평가<br>성과분석 및 환류</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    숭실대학교 자유전공학부 · 2026-1학기 진로상담체계 운영 계획
+  </div>
+
+</div>
+
+</body>
+</html>
